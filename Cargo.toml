@@ -1,0 +1,27 @@
+[package]
+name = "nopal-roblox-engine"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "nopal_roblox_engine"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "nopal-roblox-engine"
+path = "src/main.rs"
+
+[dependencies]
+wgpu = "0.19"
+winit = { version = "0.29", features = ["android-native-activity"] }
+glam = "0.27"
+bytemuck = { version = "1.15", features = ["derive"] }
+pollster = "0.3"
+log = "0.4"
+android_logger = "0.13"
+
+[package.metadata.android]
+package = "com.falzzmc.nopalroblox"
+label = "Nopal Roblox Engine"
+min_sdk_version = 26
+target_sdk_version = 35
