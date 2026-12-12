@@ -33,7 +33,11 @@ jobs:
       - name: Install Android SDK and NDK
         uses: android-actions/setup-android@v3
         with:
-          ndk-version: 27.2.12479018
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+            ndk;27.2.12479018
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -44,6 +48,7 @@ jobs:
         shell: bash
         run: |
           NDK="$ANDROID_HOME/ndk/27.2.12479018"
+          test -d "$NDK"
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
           echo "NDK_HOME=$NDK" >> "$GITHUB_ENV"
